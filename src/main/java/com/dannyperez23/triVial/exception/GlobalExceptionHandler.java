@@ -28,17 +28,19 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleValidation(MethodArgumentNotValidException ex) {
         List<FieldError> fieldErrorsList = ex.getBindingResult().getFieldErrors();
         List<FieldErrorDetail> fieldErrorDetailsList = new ArrayList<>();
-        for(FieldError fieldError : fieldErrorsList) {
+        for (FieldError fieldError : fieldErrorsList) {
             FieldErrorDetail fieldErrorDetail = new FieldErrorDetail(fieldError.getField(), fieldError.getDefaultMessage());
             fieldErrorDetailsList.add(fieldErrorDetail);
         }
         return new ErrorResponse(HttpStatus.BAD_REQUEST.value(), fieldErrorDetailsList);
     }
 
+    // Covers the signup race condition: two simultaneous signups pass the duplicate checks, and the DB rejects the second
+    // TODO: narrow this once other features write to the DB (currently catches all constraint violations)
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse handleDataIntegrityViolation(DataIntegrityViolationException ex) {
-        FieldErrorDetail detail = new FieldErrorDetail( null,"Username or email is already taken");
+        FieldErrorDetail detail = new FieldErrorDetail(null, "Username or email is already taken");
         return new ErrorResponse(HttpStatus.CONFLICT.value(), List.of(detail));
     }
 

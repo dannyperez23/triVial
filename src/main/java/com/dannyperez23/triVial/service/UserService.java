@@ -22,6 +22,7 @@ public class UserService {
     }
 
     public UserResponse signup(SignupRequest request) {
+        // Lowercase before the duplicate checks: users are stored lowercase, so "John" must match an existing "john"
         String username = request.username().toLowerCase(Locale.ROOT);
         String email = request.email().toLowerCase(Locale.ROOT);
 

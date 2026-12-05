@@ -15,6 +15,8 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
+    // CSRF can be off for signup because there is no logged-in user, '/error' must be open or else errors become 401/403
+    // TODO: revisit CSRF when login/sessions are added
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
