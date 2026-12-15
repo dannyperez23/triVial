@@ -16,6 +16,7 @@ This master test plan is a living document that is maintained and expanded as de
 - Backend: Spring Boot services and controllers
 - Data interactions through Spring Data JPA against PostgreSQL
 - REST API endpoints: request validation, status codes, and error responses
+- Application health check: Spring Boot Actuator
 - Authentication: signup & password hashing
 - Authentication: login, logout, sessions, and protected routes (Planned)
 - Gameplay: question retrieval, answer submission, and scoring (Planned)
@@ -49,7 +50,7 @@ This master test plan is a living document that is maintained and expanded as de
 | Framework          | Spring Boot 4.1.2            |
 | Build Tool         | Maven 3.9.16                 |
 | Database           | PostgreSQL 18.7              |
-| Integration Testing | Testcontainers (PostgreSQL 18.7), Docker |
+| Integration Testing | Testcontainers (PostgreSQL 18), Docker |
 | Testing Frameworks | JUnit 6, Mockito, MockMvc    |
 | CI/CD              | GitHub Actions               |
 | E2E                | Selenium WebDriver (Planned) |
@@ -59,6 +60,12 @@ This master test plan is a living document that is maintained and expanded as de
 Development of triVial, its features, and testing are all performed by Daniel Perez, unless stated otherwise.
 
 ## 6. Features
+
+### Operations
+
+| Feature | Status | Test Cases |
+| ------- | ------ | ---------- |
+| Health Check | Implemented | [health-check.md](./test-cases/health-check.md) |
 
 ### Authentication
 
@@ -102,7 +109,7 @@ Development of triVial, its features, and testing are all performed by Daniel Pe
 
 ### Entry Criteria
 
-- The application runs locally without errors
+- The application runs and passes its health check
 - Docker is running
 - All test files are discoverable by JUnit
 - No open critical bugs that would block testing
@@ -137,5 +144,6 @@ Development of triVial, its features, and testing are all performed by Daniel Pe
 | Version | Date | Changes |
 | ------- | ---- | ------- |
 | 1.0 | 2026-12-10 | Initial Version: strategy, scope, environment, and criteria |
+| 1.1 | 2026-12-15 | Add Health Check: scope, features, entry criteria, and test cases |
 
 
