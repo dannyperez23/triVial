@@ -145,5 +145,6 @@ Development of triVial, its features, and testing are all performed by Daniel Pe
 | ------- | ---- | ------- |
 | 1.0 | 2026-12-10 | Initial Version: strategy, scope, environment, and criteria |
 | 1.1 | 2026-12-15 | Add Health Check: scope, features, entry criteria, and test cases |
+| 1.2 | 2026-12-17 | Add Health Check Down test case |
 
 
